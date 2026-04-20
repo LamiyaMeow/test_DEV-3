@@ -1,0 +1,20 @@
+html,
+body {
+    height: 100%;
+    user-select: none;
+}
+
+.moved {
+    position: absolute;
+
+}
+
+#selection {
+    background-color: blue;
+    opacity: 0.1;
+    position: absolute;
+}
+
+.selected {
+    color: red;
+}

@@ -4,6 +4,8 @@ let button = document.querySelector('#button')
 
 button.addEventListener('click', function () {
     let div = document.createElement('div');
+
+    div.style.minHeight = '1.2em';
     document.body.appendChild(div);
 
     for (let char of input.value) {
@@ -12,23 +14,20 @@ button.addEventListener('click', function () {
         div.appendChild(span);
     }
 
-
     let spans = div.querySelectorAll('span');
     let coords = [];
 
-
     spans.forEach(function (span) {
-        let rect = span.getBoundingClientRect();
         coords.push({
-            x: rect.left,
-            y: rect.top
+            x: span.offsetLeft,
+            y: span.offsetTop
         });
     });
 
     spans.forEach((span, index) => {
-        span.style.position = 'absolute';
         span.style.left = coords[index].x + 'px';
         span.style.top = coords[index].y + 'px';
+        span.style.position = 'absolute';
     });
 
 })
